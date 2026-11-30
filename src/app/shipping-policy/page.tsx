@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Shipping & Delivery Policy",
   description: `Digital delivery and service activation policy for ${SITE.name}. 100% digital SaaS with instant online activation and zero physical shipping.`,
+  alternates: { canonical: "/shipping-policy/" },
 };
 
 export default function ShippingPolicyPage() {

@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Bot,
@@ -19,38 +20,133 @@ import { SetupSection } from "@/components/SetupSection";
 import { PublishSellSection } from "@/components/PublishSellSection";
 import { PricingSection } from "@/components/PricingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { CATEGORIES, SITE } from "@/lib/site";
+import { CATEGORIES, FAQS, SAME_AS, SITE, jsonLd } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": `${SITE.appUrl}/llms.txt` },
+  },
+};
 
 const REQUEST_ROWS = [
   {
     prompt: "Load a Next.js + FastAPI fullstack architecture skill",
+    href: `${SITE.appUrl}/directory/skills/fullstack-backend-engineering`,
     icons: [Sparkles, Code2],
   },
   {
     prompt: "Drop ready-to-run Postgres & GitHub MCP server configs",
+    href: `${SITE.appUrl}/directory/mcp-configs`,
     icons: [Server, Terminal],
   },
   {
     prompt: "Copy a pre-filled {{variable}} system prompt in one click",
+    href: `${SITE.appUrl}/directory/prompts/system-base-contexts`,
     icons: [SlidersHorizontal],
   },
   {
     prompt: "Attach a deterministic pytest & compiler repair loop",
+    href: `${SITE.appUrl}/directory/loops`,
     icons: [ShieldCheck, Terminal],
   },
   {
     prompt: "Apply curated DESIGN.md tokens and .cursorrules specs",
+    href: `${SITE.appUrl}/directory/ide-design-specs`,
     icons: [FileCode2, Layers],
   },
   {
     prompt: "Import Flux.1 ComfyUI and n8n automation workflows",
+    href: `${SITE.appUrl}/directory/workflows`,
     icons: [Workflow],
   },
 ];
 
 export default function HomePage() {
+  const sameAs = Array.from(new Set([`${SITE.appUrl}/`, ...SAME_AS]));
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#organization`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        email: SITE.email,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE.url}/logo-512x512.png`,
+          width: 512,
+          height: 512,
+        },
+        founder: { "@type": "Person", name: SITE.ownerName },
+        sameAs,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: `${SITE.url}/`,
+        name: SITE.name,
+        alternateName: ["Promptally AI", "Promptally Registry"],
+        description: SITE.description,
+        inLanguage: "en",
+        publisher: { "@id": `${SITE.url}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE.appUrl}/directory?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE.url}/#software`,
+        name: SITE.name,
+        url: `${SITE.appUrl}/`,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        description: SITE.description,
+        publisher: { "@id": `${SITE.url}/#organization` },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free Registry",
+            price: "0",
+            priceCurrency: "USD",
+            url: `${SITE.appUrl}/directory`,
+          },
+          {
+            "@type": "Offer",
+            name: "Promptally Pro",
+            price: String(SITE.proPriceUsd),
+            priceCurrency: "USD",
+            url: `${SITE.url}/pricing/`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE.url}/#faq`,
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#f7f7f8]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(structured) }}
+      />
       {/* 1. HERO SECTION (Pikaicons-inspired clean centered hero + saffron ASCII ripple flanks) */}
       <section className="relative overflow-hidden pt-32 pb-10 sm:pt-40 sm:pb-16">
         <AsciiRippleCanvas />
@@ -126,9 +222,10 @@ export default function HomePage() {
 
         <div className="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
           {REQUEST_ROWS.map((row) => (
-            <div
+            <a
               key={row.prompt}
-              className="group flex items-center justify-between gap-4 border-t border-black/[0.08] py-4 last:border-b md:[&:nth-last-child(2)]:border-b"
+              href={row.href}
+              className="group flex items-center justify-between gap-4 border-t border-black/[0.08] py-4 last:border-b md:[&:nth-last-child(2)]:border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b56a] rounded-sm"
             >
               <span className="text-[15px] font-medium text-[#222226] transition-colors group-hover:text-[#d66f0f]">
                 {row.prompt}
@@ -137,8 +234,9 @@ export default function HomePage() {
                 {row.icons.map((Icon, i) => (
                   <Icon key={i} className="h-4 w-4" strokeWidth={1.9} />
                 ))}
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>

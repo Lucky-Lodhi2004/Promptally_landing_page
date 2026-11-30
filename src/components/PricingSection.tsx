@@ -7,7 +7,7 @@ const FREE_FEATURES = [
   "Full access to 35,000+ public prompts, SKILL.md packages & workflows",
   "Unlimited clipboard copies and source file downloads",
   "Interactive {{variable}} interpolation playground",
-  "Public read-only MCP endpoint & .md Markdown twins",
+  "Read-only MCP server (OAuth 2.1) & .md Markdown twins",
   "No account required to browse or copy free blueprints",
 ];
 
@@ -21,6 +21,7 @@ const PRO_FEATURES = [
 ];
 
 export function PricingSection({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section
       id="pricing"
@@ -31,10 +32,10 @@ export function PricingSection({ standalone = false }: { standalone?: boolean })
           <Sparkles className="h-3.5 w-3.5 text-[#f28c28]" />
           <span>Transparent SaaS Pricing</span>
         </span>
-        <h2 className="mt-4 text-[34px] sm:text-[44px] font-black leading-[1.1] tracking-[-0.03em] text-[#16161a]">
+        <Heading className="mt-4 text-[34px] sm:text-[44px] font-black leading-[1.1] tracking-[-0.03em] text-[#16161a]">
           Simple pricing,{" "}
           <span className="text-[#6b6b73]">instant digital access</span>
-        </h2>
+        </Heading>
         <p className="mt-4 text-[16px] leading-relaxed text-[#6b6b73]">
           Browse and copy public blueprints for free forever. Upgrade to{" "}
           <strong className="text-[#16161a]">Promptally Pro</strong> for{" "}

@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy",
   description: `Transparent cancellation and refund policy for ${SITE.name} Pro monthly subscriptions ($${SITE.proPriceUsd}/month).`,
+  alternates: { canonical: "/refund-policy/" },
 };
 
 export default function RefundPolicyPage() {

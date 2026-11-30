@@ -20,6 +20,39 @@ export const SITE = {
   effectiveDate: "November 20, 2026",
 } as const;
 
+export const SAME_AS: string[] = (process.env.NEXT_PUBLIC_SAME_AS || "")
+  .split(",")
+  .map((u) => u.trim())
+  .filter((u) => /^https:\/\//.test(u));
+
+/** Escape `<` so JSON-LD can never close its own <script> element. */
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export const FAQS = [
+  {
+    q: `What does the $${SITE.proPriceUsd}/month Promptally Pro subscription include?`,
+    a: `Promptally Pro is a monthly SaaS membership ($${SITE.proPriceUsd}/month, billed in INR equivalent via Razorpay in India or USD via Dodo Payments internationally) that unlocks unlimited Private and Public Blueprint Collections, curated side-by-side comparison tables, custom cover artwork, creator publishing tools, and priority email support.`,
+  },
+  {
+    q: "How is my Pro subscription delivered after payment?",
+    a: "Promptally is a 100% digital cloud software service with no physical shipping. As soon as your payment is confirmed by Razorpay (or Dodo Payments outside India), your account is upgraded to Pro instantaneously and you can use all Pro features immediately inside app.promptally.dev.",
+  },
+  {
+    q: "Which AI models and coding agents does Promptally work with?",
+    a: "Promptally blueprints are model-agnostic and work with ChatGPT, Claude, Gemini, Cursor, Claude Code, Codex, Antigravity, ComfyUI, and n8n. Any MCP client can connect to app.promptally.dev/api/v1/mcp via OAuth 2.1 (Google Sign-In), and agents can fetch .md Markdown twins or /llms.txt directly with zero login required for free blueprints.",
+  },
+  {
+    q: "Can I cancel my subscription or request a refund?",
+    a: "Yes. You can cancel your monthly Pro subscription anytime from Dashboard → Membership and you will keep Pro access until the end of your current paid billing period. Eligible refund requests (duplicate charges, billing errors, or requests within 7 days of charge) can be submitted to contact@promptally.dev and are processed within 5–7 business days.",
+  },
+  {
+    q: "How are payments processed and secured?",
+    a: "Indian INR subscriptions (UPI, Cards, NetBanking) are processed securely through Razorpay, and international USD subscriptions are processed through Dodo Payments. Promptally never collects, sees, or stores raw credit/debit card numbers or UPI PINs on its servers.",
+  },
+] as const;
+
 export const CATEGORIES = [
   {
     slug: "prompts",

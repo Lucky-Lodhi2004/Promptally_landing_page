@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Contact ${SITE.name} (${SITE.ownerName}, ${SITE.address}) at ${SITE.email} for account, subscription, billing, or technical support.`,
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

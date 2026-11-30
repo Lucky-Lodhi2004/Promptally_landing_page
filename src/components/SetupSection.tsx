@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 
 const MCP_ENDPOINT = `${SITE.appUrl}/api/v1/mcp`;
 const MCP_MANIFEST = `${SITE.appUrl}/.well-known/mcp.json`;
+const OAUTH_METADATA = `${SITE.appUrl}/.well-known/oauth-protected-resource`;
 
 type TabId = "mcp-json" | "claude-cli" | "agent-rules";
 
@@ -13,7 +14,7 @@ const CONFIG_TABS: { id: TabId; label: string; filename: string; code: string }[
   {
     id: "mcp-json",
     label: "mcp.json",
-    filename: ".mcp.json · Cursor / Antigravity / Windsurf",
+    filename: ".mcp.json · Cursor / VS Code / Antigravity / Windsurf",
     code: `{
   "mcpServers": {
     "promptally": {
@@ -25,17 +26,13 @@ const CONFIG_TABS: { id: TabId; label: string; filename: string; code: string }[
   {
     id: "claude-cli",
     label: "Claude Code CLI",
-    filename: "terminal · JSON-RPC 2.0 Streamable HTTP",
-    code: `# Add Promptally's public read-only MCP server
+    filename: "terminal · OAuth 2.1 Streamable HTTP MCP",
+    code: `# Add Promptally's read-only MCP server (opens Google Sign-In OAuth consent)
 claude mcp add --transport http promptally ${MCP_ENDPOINT}
 
-# Verify discovery manifest & exposed tools
+# Verify public discovery manifest & OAuth resource metadata
 curl -s ${MCP_MANIFEST}
-
-# Test search_promptally over JSON-RPC 2.0
-curl -s -X POST ${MCP_ENDPOINT} \\
-  -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
+curl -s ${OAUTH_METADATA}`,
   },
   {
     id: "agent-rules",
@@ -43,9 +40,9 @@ curl -s -X POST ${MCP_ENDPOINT} \\
     filename: "CLAUDE.md / AGENTS.md",
     code: `Use Promptally as our blueprint registry for prompts, SKILL.md packages, and MCP configs.
 
-- Public MCP endpoint: ${MCP_ENDPOINT} (JSON-RPC 2.0)
+- MCP endpoint: ${MCP_ENDPOINT} (JSON-RPC 2.0, OAuth 2.1 Google Sign-In)
 - Tools: search_promptally, get_free_artifact, preview_marketplace_artifact
-- Markdown twin: append .md to any ${SITE.appUrl}/p/<slug> URL
+- Markdown twin (no auth for free): append .md to any ${SITE.appUrl}/p/<slug> URL
   or send Accept: text/markdown for zero-noise source.
 - Full directory manifest: ${SITE.appUrl}/llms.txt`,
   },
@@ -96,9 +93,9 @@ export function SetupSection() {
           <span className="text-[#6b6b73]">with one paste</span>
         </h2>
         <p className="mt-3 text-[16px] leading-relaxed text-[#6b6b73]">
-          Drop Promptally&apos;s exact JSON-RPC 2.0 MCP config into Cursor, Claude Code,
-          Windsurf, or Antigravity — no API key required for public search and free
-          blueprints.
+          Drop Promptally&apos;s Streamable HTTP MCP config into Cursor, Claude Code, VS Code,
+          Windsurf, or Antigravity — connect in one click with OAuth 2.1 Google Sign-In
+          (no manual API keys required).
         </p>
       </div>
 
@@ -168,7 +165,7 @@ export function SetupSection() {
           {/* Exposed MCP Tools Footer */}
           <div className="border-t border-white/[0.08] bg-[#1c1c20] px-5 py-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#f4b56a]">
-              Exposed MCP Tools (Public Read-Only)
+              Exposed MCP Tools (Read-Only · OAuth 2.1)
             </p>
             <ul className="mt-2.5 space-y-1.5 text-[12px] text-[#b4b4be]">
               {MCP_TOOLS.map((tool) => (
@@ -213,7 +210,7 @@ export function SetupSection() {
                     Auth Required
                   </dt>
                   <dd className="mt-0.5 font-mono text-[12px] text-[#222226]">
-                    None (Public Read)
+                    OAuth 2.1 (Google Sign-In)
                   </dd>
                 </div>
               </div>

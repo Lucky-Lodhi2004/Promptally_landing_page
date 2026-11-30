@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms and Conditions governing use of ${SITE.name} (${SITE.url} and ${SITE.appUrl}), operated by ${SITE.ownerName}.`,
+  alternates: { canonical: "/terms/" },
 };
 
 export default function TermsPage() {

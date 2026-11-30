@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us",
   description: `Learn about ${SITE.name}, operated by ${SITE.ownerName} in ${SITE.city}, ${SITE.state}, India — our developer SaaS platform for AI prompts, agentic skills, and MCP configurations.`,
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

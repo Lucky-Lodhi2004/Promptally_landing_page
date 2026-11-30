@@ -12,17 +12,38 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
+  alternates: {
+    types: { "text/markdown": `${SITE.appUrl}/llms.txt` },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+  },
+  appleWebApp: { title: SITE.name },
   openGraph: {
     type: "website",
-    url: SITE.url,
+    url: `${SITE.url}/`,
     siteName: SITE.name,
+    locale: "en_US",
     title: `${SITE.name} — AI Prompt, Agentic Skill & MCP Blueprint Platform`,
     description: SITE.description,
+    images: [
+      {
+        url: "/og-home.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — AI Blueprint Registry & Marketplace`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
+    images: ["/og-home.png"],
   },
 };
 
